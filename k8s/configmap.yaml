@@ -1,0 +1,29 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: shift-code-tracker-config
+  namespace: default
+  labels:
+    app: shift-code-tracker
+data:
+  DATA_FILE_PATH: "/app/data/shift_codes.json"
+  LOG_LEVEL: "INFO"
+  DEBUG: "false"
+  MOCK_EXTERNAL_SERVICE: "true"
+  CLEANUP_EXPIRED_DAYS: "30"
+  BACKUP_ENABLED: "true"
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: shift-code-tracker-secrets
+  namespace: default
+  labels:
+    app: shift-code-tracker
+type: Opaque
+data:
+  # Base64 encoded secrets (example values)
+  # echo -n 'your-api-key' | base64
+  external-api-key: eW91ci1hcGkta2V5  # your-api-key
+  # echo -n 'https://api.borderlands.com/shift-codes' | base64
+  external-api-url: aHR0cHM6Ly9hcGkuYm9yZGVybGFuZHMuY29tL3NoaWZ0LWNvZGVz  # https://api.borderlands.com/shift-codes
